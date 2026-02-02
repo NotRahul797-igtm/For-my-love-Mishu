@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Muskan ❤️</title>
+    <style>
+        body {
+            background-color: #ffdae0;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            animation: moveHearts 5s linear infinite;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        @keyframes moveHearts {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 { color: #d63384; font-size: 24px; }
+        .btn-container { margin-top: 20px; display: flex; justify-content: space-around; min-height: 50px; }
+        
+        button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #f8f9fa; color: #333; position: absolute; }
+        
+        .hidden { display: none; }
+        
+        .gift-box { 
+            display: inline-block; 
+            padding: 15px; 
+            background: #ffe5ec; 
+            margin: 5px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            border: 2px solid #ff4d6d; 
+            font-weight: bold;
+        }
+
+        .letter { text-align: left; font-style: italic; color: #555; line-height: 1.5; font-size: 14px; max-height: 250px; overflow-y: auto; padding-right: 5px; }
+        img { max-width: 150px; border-radius: 10px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+
+    <div id="page1" class="container">
+        <h1>Hey Muskan,<br>Will you be my Valentine?</h1>
+        <div class="btn-container">
+            <button id="yesBtn" onclick="nextPage(2)">YES OF COURSE</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">NO THANK YOU</button>
+        </div>
+    </div>
+
+    <div id="page2" class="container hidden">
+        <h1>Yay, you said yes!</h1>
+        <p>Pick your gifts, Mishiii:</p>
+        <div class="gift-box" onclick="nextPage('gift1')">🎁 Gift 1</div>
+        <div class="gift-box" onclick="nextPage('gift2')">🎁 Gift 2</div>
+        <div class="gift-box" onclick="nextPage('gift3')">🎁 Gift 3</div>
+    </div>
+
+    <div id="gift1" class="container hidden">
+        <h1>Gift #1: Virtual Hug</h1>
+        <p>Sending you the biggest hug in the world! 🤗❤️</p>
+        <button id="yesBtn" onclick="nextPage(2)">Back to Gifts</button>
+        <button id="yesBtn" onclick="nextPage(3)">Next Stage</button>
+    </div>
+
+    <div id="gift2" class="container hidden">
+        <h1>Gift #2: A Promise</h1>
+        <p>I promise to always make you smile, even when things are tough. ✨</p>
+        <button id="yesBtn" onclick="nextPage(2)">Back to Gifts</button>
+        <button id="yesBtn" onclick="nextPage(3)">Next Stage</button>
+    </div>
+
+    <div id="gift3" class="container hidden">
+        <h1>Gift #3: 1000 Kisses</h1>
+        <p>Ready to be showered with kisses? 💋💋💋</p>
+        <button id="yesBtn" onclick="nextPage(2)">Back to Gifts</button>
+        <button id="yesBtn" onclick="nextPage(3)">Next Stage</button>
+    </div>
+
+    <div id="page3" class="container hidden">
+        <h1>Your Rose Bouquet</h1>
+        <img src="https://cdn-icons-png.flaticon.com/512/1043/1043322.png" alt="Roses">
+        <p>"You will forever be my only option."</p>
+        <button id="yesBtn" onclick="nextPage(4)">Read my letter ❤️</button>
+    </div>
+
+    <div id="page4" class="container hidden">
+        <h1>Words from my Heart</h1>
+        <div class="letter">
+            To the love of my life <b>Muskan</b>,<br><br>
+            You make my life so meaningful. I am so lucky to have you. I love you wholeheartedly and can't wait to continue loving you forever.<br><br>
+            Always, Forever. I love you so so so so so muchhhhhhhh and will stay with you till my last breath. Mishiii jb tu sath hoti hai to muje sb acha acha lgne lgta hai😚. Hmesha ese hi mere sath rhna or mko dher sara piyaaarrrr krte rhna🥰.<br><br>
+            Or hnnn.. agr aaj "mtlb" 😛 Valentines day + My bday :- agr kissy ni mili aaj bhi to mai tumkiii baat ni krunga 😭.<br><br>
+            Orr ..agr mko jealous feel krvayi na tune kbiiii... Tooooooooooooooooooo Mai ro bi dunga 🥺
+        </div>
+        <button id="yesBtn" style="margin-top:10px" onclick="nextPage(5)">Next</button>
+    </div>
+
+    <div id="page5" class="container hidden">
+        <h1>A song for you</h1>
+        <p>Scan this or click to restart!</p>
+        <img src="https://www.youtube.com/channel/UCyNJURC5bvqIQ9vO9PBrYrA/join3" alt="QR Code">
+        <br><br>
+        <button onclick="location.reload()">Restart ❤️</button>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function nextPage(pageId) {
+            document.querySelectorAll('.container').forEach(el => el.classList.add('hidden'));
+            if(typeof pageId === 'number') {
+                document.getElementById('page' + pageId).classList.remove('hidden');
+            } else {
+                document.getElementById(pageId).classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
+        <linearGradient id="heart" x1="0" x2="1">
+          <stop offset="0" stop-color="#ff4d7d"/>
+          <stop offset="1" stop-color="#ff1f68"/>
+        </linearGradient>
+      </defs>
+
+      <path d="M250 50 C250 33 270 25 282 38
+               C294 25 314 33 314 50
+               C314 78 282 92 282 106
+               C282 92 250 78 250 50Z"
+            fill="url(#heart)"/>
+
+      <path d="M90 120 C90 70 140 40 190 60
+               C240 40 290 70 290 120
+               C290 180 240 210 190 210
+               C140 210 90 180 90 120Z"
+            fill="url(#fur)"/>
+
+      <path d="M110 92 L95 55 L140 78 Z" fill="#f2a97b"/>
+      <path d="M270 92 L285 55 L240 78 Z" fill="#f2a97b"/>
+
+      <circle cx="160" cy="130" r="8"/>
+      <circle cx="220" cy="130" r="8"/>
+
+      <path d="M190 144 C186 144 182 148 182 152
+               C182 160 190 164 190 170
+               C190 164 198 160 198 152
+               C198 148 194 144 190 144Z"
+            fill="#ff7aa2"/>
+    </svg>
+
+    <h1>Muskan..Ohh Sorry..Mishiii
+      will you be my valentine?</h1>
+
+    <section class="button-zone" id="zone">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </section>
+
+    <!-- HINT -->
+    <div class="hint" id="hint">“No” seems a bit shy 😈</div>
+
+    <section class="result" id="result">
+      <h2>YAY! 🎉</h2>
+      <img
+        class="fireworks"
+        src="https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUyYnJnMjQ0MXlwdzVkOGZyNm5tdXVkbGZxdjNuc21mc3M4cnFjYm5vcSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kZqbBT64ECtjy/giphy.gif"
+        alt="Fireworks"
+      />
+    </section>
+  </main>
+
+  <script>
+    const zone = document.getElementById("zone");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const result = document.getElementById("result");
+    const hint = document.getElementById("hint");
+
+    /* ---------- CONFETTI ---------- */
+    const confettiCanvas = document.getElementById("confettiCanvas");
+
+    function resizeConfettiCanvas() {
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      confettiCanvas.width = Math.floor(window.innerWidth * dpr);
+      confettiCanvas.height = Math.floor(window.innerHeight * dpr);
+      confettiCanvas.style.width = "100vw";
+      confettiCanvas.style.height = "100vh";
+    }
+
+    resizeConfettiCanvas();
+    window.addEventListener("resize", resizeConfettiCanvas);
+    window.addEventListener("orientationchange", () => setTimeout(resizeConfettiCanvas, 150));
+
+    const confettiInstance = confetti.create(confettiCanvas, {
+      resize: false,
+      useWorker: true
+    });
+
+    function fullScreenConfetti() {
+      const end = Date.now() + 1600;
+
+      (function frame() {
+        confettiInstance({
+          particleCount: 12,
+          spread: 90,
+          startVelocity: 45,
+          ticks: 180,
+          origin: { x: Math.random(), y: Math.random() * 0.3 }
+        });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      })();
+
+      setTimeout(() => {
+        confettiInstance({
+          particleCount: 300,
+          spread: 140,
+          startVelocity: 60,
+          ticks: 220,
+          origin: { x: 0.5, y: 0.55 }
+        });
+      }, 300);
+    }
+
+    /* ---------- YES BUTTON GROWS ---------- */
+    let yesScale = 1;
+    function growYes() {
+      yesScale = Math.min(2.2, yesScale + 0.1);
+      yesBtn.style.transform = `translateY(-50%) scale(${yesScale})`;
+    }
+
+    /* ---------- NO BUTTON RUNS AWAY ---------- */
+    function clamp(n, min, max) {
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function moveNo(px, py) {
+      const z = zone.getBoundingClientRect();
+      const b = noBtn.getBoundingClientRect();
+
+      let dx = (b.left + b.width / 2) - px;
+      let dy = (b.top + b.height / 2) - py;
+      let mag = Math.hypot(dx, dy) || 1;
+      dx /= mag;
+      dy /= mag;
+
+      let newLeft = (b.left - z.left) + dx * 150;
+      let newTop  = (b.top - z.top) + dy * 150;
+
+      newLeft = clamp(newLeft, 0, z.width - b.width);
+      newTop  = clamp(newTop, 0, z.height - b.height);
+
+      noBtn.style.left = newLeft + "px";
+      noBtn.style.top = newTop + "px";
+      noBtn.style.transform = "none";
+
+      growYes();
+    }
+
+    zone.addEventListener("pointermove", e => {
+      const b = noBtn.getBoundingClientRect();
+      const d = Math.hypot(
+        (b.left + b.width / 2) - e.clientX,
+        (b.top + b.height / 2) - e.clientY
+      );
+      if (d < 140) moveNo(e.clientX, e.clientY);
+    });
+
+    noBtn.addEventListener("click", e => e.preventDefault());
+
+    /* ---------- YES CLICK ---------- */
+    yesBtn.addEventListener("click", () => {
+      zone.style.display = "none";
+      hint.style.display = "none";     // HIDE THE HINT
+      result.style.display = "block";
+      resizeConfettiCanvas();
+      fullScreenConfetti();
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
